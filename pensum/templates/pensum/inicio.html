@@ -1,0 +1,46 @@
+{% extends 'pensum/base.html' %}
+
+{% block content %}
+<div class="card">
+    <h2 class="section-title">Carreras registradas</h2>
+    <p>Aquí puedes visualizar todas las carreras creadas en el sistema y entrar al detalle de cada pensum.</p>
+
+    <div class="actions">
+        <a href="{% url 'crear_carrera' %}" class="btn">+ Nueva carrera</a>
+        <a href="{% url 'crear_asignatura' %}" class="btn btn-secondary">+ Nueva asignatura</a>
+    </div>
+</div>
+
+<div class="card">
+    {% if carreras %}
+    <table>
+        <thead>
+            <tr>
+                <th>Nombre de la carrera</th>
+                <th>Nivel</th>
+                <th>Modalidad</th>
+                <th>Semestres</th>
+                <th>Acción</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for carrera in carreras %}
+            <tr>
+                <td><strong>{{ carrera.nombre }}</strong></td>
+                <td><span class="badge gray">{{ carrera.get_nivel_display }}</span></td>
+                <td><span class="badge">{{ carrera.get_modalidad_display }}</span></td>
+                <td>{{ carrera.total_semestres }}</td>
+                <td>
+                    <a href="{% url 'detalle_carrera' carrera.id %}" class="btn btn-success">Ver detalle</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <div class="empty">
+            <p>No hay carreras registradas todavía.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

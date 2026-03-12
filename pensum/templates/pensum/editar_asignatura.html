@@ -1,0 +1,17 @@
+{% extends 'pensum/base.html' %}
+
+{% block content %}
+<div class="card">
+    <h2>Editar asignatura</h2>
+    <p>Modifica los datos de la asignatura seleccionada.</p>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="actions">
+            <button type="submit" class="btn">Guardar cambios</button>
+            <a href="{% url 'detalle_carrera' asignatura.carrera.id %}" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

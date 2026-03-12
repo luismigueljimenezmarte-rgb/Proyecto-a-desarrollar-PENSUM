@@ -1,0 +1,151 @@
+{% extends 'pensum/base.html' %}
+
+{% block content %}
+<div class="card">
+    <h2>{{ carrera.nombre }}</h2>
+
+    <p class="info-line"><strong>Nivel académico:</strong> {{ carrera.get_nivel_display }}</p>
+    <p class="info-line"><strong>Modalidad:</strong> {{ carrera.get_modalidad_display }}</p>
+    <p class="info-line"><strong>Total de semestres:</strong> {{ carrera.total_semestres }}</p>
+</div>
+
+{% for r in resumen_semestres %}
+<div class="card">
+    <h3>Semestre {{ r.semestre }}</h3>
+
+    {% if r.materias %}
+    <table>
+        <thead>
+    <tr>
+        <th>Código</th>
+        <th>Asignatura</th>
+        <th>HT Sem.</th>
+        <th>HP Sem.</th>
+        <th>HI Sem.</th>
+        <th>HT Abs.</th>
+        <th>HP Abs.</th>
+        <th>HI Abs.</th>
+        <th>Créditos</th>
+        <th>Prerrequisitos</th>
+        <th>Componente</th>
+        <th>Acciones</th>
+    </tr>
+</thead>
+        <tbody>
+            {% for m in r.materias %}
+            <tr>
+    <tr>
+    <td>{{ m.codigo }}</td>
+    <td><strong>{{ m.nombre }}</strong></td>
+    <td>{{ m.ht }}</td>
+    <td>{{ m.hp }}</td>
+    <td>{{ m.hi }}</td>
+    <td>{{ m.ht_abs }}</td>
+    <td>{{ m.hp_abs }}</td>
+    <td>{{ m.hi_abs }}</td>
+    <td>{{ m.creditos }}</td>
+    <td>{{ m.prerequisitos }}</td>
+    <td>{{ m.componente_formacion }}</td>
+    <td>
+        <a href="{% url 'editar_asignatura' m.id %}" class="btn">Editar</a>
+        <a href="{% url 'eliminar_asignatura' m.id %}" class="btn btn-secondary">Eliminar</a>
+    </td>
+</tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <div class="empty">
+            No hay asignaturas registradas en este semestre.
+        </div>
+    {% endif %}
+
+    <div class="grid" style="margin-top: 20px;">
+    <div class="stat-box">
+        <h4>Créditos</h4>
+        <p>{{ r.total_creditos }}</p>
+    </div>
+    <div class="stat-box">
+        <h4>HT Sem.</h4>
+        <p>{{ r.total_ht }}</p>
+    </div>
+    <div class="stat-box">
+        <h4>HP Sem.</h4>
+        <p>{{ r.total_hp }}</p>
+    </div>
+    <div class="stat-box">
+        <h4>HI Sem.</h4>
+        <p>{{ r.total_hi }}</p>
+    </div>
+    <div class="stat-box">
+        <h4>HT Abs.</h4>
+        <p>{{ r.total_ht_abs }}</p>
+    </div>
+    <div class="stat-box">
+        <h4>HP Abs.</h4>
+        <p>{{ r.total_hp_abs }}</p>
+    </div>
+    <div class="stat-box">
+        <h4>HI Abs.</h4>
+        <p>{{ r.total_hi_abs }}</p>
+    </div>
+    <div class="stat-box">
+        <h4>Total horas</h4>
+        <p>{{ r.total_horas }}</p>
+    </div>
+</div>
+</div>
+{% endfor %}
+
+<div class="card">
+    <h3>Total general de la carrera</h3>
+
+    <div class="grid">
+    <div class="stat-box">
+        <h4>Créditos totales</h4>
+        <p>{{ total_creditos_carrera }}</p>
+    </div>
+    <div class="stat-box">
+        <h4>HT Sem. total</h4>
+        <p>{{ total_ht_carrera }}</p>
+    </div>
+    <div class="stat-box">
+        <h4>HP Sem. total</h4>
+        <p>{{ total_hp_carrera }}</p>
+    </div>
+    <div class="stat-box">
+        <h4>HI Sem. total</h4>
+        <p>{{ total_hi_carrera }}</p>
+    </div>
+    <div class="stat-box">
+        <h4>HT Abs. total</h4>
+        <p>{{ total_ht_abs_carrera }}</p>
+    </div>
+    <div class="stat-box">
+        <h4>HP Abs. total</h4>
+        <p>{{ total_hp_abs_carrera }}</p>
+    </div>
+    <div class="stat-box">
+        <h4>HI Abs. total</h4>
+        <p>{{ total_hi_abs_carrera }}</p>
+    </div>
+    <div class="stat-box">
+        <h4>Total horas</h4>
+        <p>{{ total_horas_carrera }}</p>
+    </div>
+    <div class="stat-box">
+        <h4>Límite de créditos</h4>
+        <p>{{ carrera.limites_creditos.0 }} - {{ carrera.limites_creditos.1 }}</p>
+    </div>
+    <div class="stat-box">
+        <h4>Estado del nivel</h4>
+        <p>{{ carrera.estado_limite_creditos }}</p>
+    </div>
+</div>
+<div class="stat-box">
+    <h4>Estado del nivel</h4>
+    <p>{{ carrera.estado_limite_creditos }}</p>
+</div>
+    </div>
+</div>
+{% endblock %}

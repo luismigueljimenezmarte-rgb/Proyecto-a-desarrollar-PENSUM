@@ -1,0 +1,54 @@
+{% extends 'pensum/base.html' %}
+
+{% block content %}
+<div class="card">
+    <h2>Importar pensum desde Excel</h2>
+    <p>Selecciona la carrera y luego sube un archivo Excel con las asignaturas del pensum.</p>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="actions">
+            <button type="submit" class="btn">Importar archivo</button>
+            <a href="{% url 'descargar_plantilla_excel' %}" class="btn btn-success">Descargar plantilla</a>
+            <a href="{% url 'inicio' %}" class="btn btn-secondary">Volver</a>
+        </div>
+    </form>
+</div>
+
+<div class="card">
+    <h3>Formato esperado del Excel</h3>
+    <p>La primera fila debe tener estos encabezados exactamente en este orden:</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>semestre</th>
+                <th>codigo</th>
+                <th>nombre</th>
+                <th>creditos</th>
+                <th>modalidad</th>
+                <th>ht</th>
+                <th>hp</th>
+                <th>hiv</th>
+                <th>hpv</th>
+                <th>hi</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>INF-101</td>
+                <td>Introducción a la Informática</td>
+                <td>3</td>
+                <td>semipresencial</td>
+                <td>15</td>
+                <td>15</td>
+                <td>15</td>
+                <td>0</td>
+                <td>0</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+{% endblock %}

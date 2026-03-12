@@ -1,0 +1,17 @@
+{% extends 'pensum/base.html' %}
+
+{% block content %}
+<div class="card">
+    <h2>Crear carrera</h2>
+    <p>Completa los datos principales de la carrera para comenzar a registrar su pensum académico.</p>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="actions">
+            <button type="submit" class="btn">Guardar carrera</button>
+            <a href="{% url 'inicio' %}" class="btn btn-secondary">Volver</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

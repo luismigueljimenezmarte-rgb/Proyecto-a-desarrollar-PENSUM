@@ -1,0 +1,22 @@
+{% extends 'pensum/base.html' %}
+
+{% block content %}
+<div class="card">
+    <h2>Eliminar asignatura</h2>
+    <p>¿Seguro que deseas eliminar esta asignatura?</p>
+
+    <div class="stat-box">
+        <p><strong>Código:</strong> {{ asignatura.codigo }}</p>
+        <p><strong>Nombre:</strong> {{ asignatura.nombre }}</p>
+        <p><strong>Semestre:</strong> {{ asignatura.semestre }}</p>
+    </div>
+
+    <form method="post" style="margin-top: 20px;">
+        {% csrf_token %}
+        <div class="actions">
+            <button type="submit" class="btn">Sí, eliminar</button>
+            <a href="{% url 'detalle_carrera' asignatura.carrera.id %}" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
